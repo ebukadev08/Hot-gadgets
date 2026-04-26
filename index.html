@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hot Gadgets — Phone Explorer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Hot<span>Gadgets</span><sup>™</sup></div>
+      <span class="header-badge">Live API</span>
+    </header>
+
+    <div class="hero">
+      <h1>Discover Your Next <br /><em>Dream Phone</em></h1>
+      <p>
+        Search, explore, and compare the latest smartphones from around the
+        world.
+      </p>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by brand or model..."
+          autocomplete="off"
+        />
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+      <button class="show-all-btn" id="showAllBtn">Show All Phones</button>
+    </div>
+
+    <main>
+      <div class="status-bar" id="statusBar" style="display: none">
+        <span id="statusText"></span>
+        <button
+          class="show-all-btn"
+          id="clearbtn"
+          style="font-size: 0.78rem; padding: 4px 12px"
+        >
+          ✕ Clear
+        </button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" style="display: none">
+        <h3>No phones found</h3>
+        <p>Try a different search term like "samsung", "iphone", or "pixel".</p>
+      </div>
+    </main>
+    <div class="toast" id="toast"></div>
+
+    <script src="js/index.js"></script>
+  </body>
+</html>

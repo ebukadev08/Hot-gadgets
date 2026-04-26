@@ -1,0 +1,86 @@
+# 🔥 Hot Gadgets — Phone Explorer
+
+A sleek, dark-themed phone search web app built with **Vanilla JavaScript**, HTML, and CSS — powered by the Programming Hero Phones API.
+
+---
+
+## 🌐 Live Demo
+
+> Host the `index.html` file on GitHub Pages or Netlify for a live demo.
+
+---
+
+## ✅ Features Implemented
+
+| Feature | Description |
+|---|---|
+| 🔍 Search | Real-time API search by brand/model name |
+| 📱 Default Cards | Clean phone cards shown on page load (defaults to "oppo") |
+| 🔎 Detail on Click | Clicking any card fetches and displays full phone specs |
+| 🌐 Show All | Aggregates phones from 5 major brands into one view |
+| ❌ Clear | Reset button to clear results and start fresh |
+| ⚡ Skeleton Loading | Animated skeleton cards while data is fetching |
+| 💬 Toast Notifications | Feedback messages for errors and empty results |
+
+---
+
+## 🛠️ JavaScript Concepts Used
+
+### 1. `fetch()` & Async/Await
+Used to call the API endpoint:
+```js
+const res = await fetch(`https://openapi.programming-hero.com/api/phones?search=${query}`);
+const json = await res.json();
+```
+
+### 2. DOM Manipulation
+Cards are dynamically created using `document.createElement()` and `innerHTML`, then appended to the grid.
+
+### 3. Event Listeners
+- `click` — on Search button and each phone card
+- `keydown` — allows pressing Enter to search
+- `click` — on Show All and Clear buttons
+
+### 4. `Promise.all()`
+Used in "Show All" to fire multiple API requests simultaneously:
+```js
+const results = await Promise.all(queries.map(q => fetch(...)));
+```
+
+### 5. Toggle / Expand Logic
+Each card stores whether it's expanded via a CSS class (`expanded`). Clicking a card:
+- Collapses any other open card
+- Fetches detail from `/api/phone/{id}` only once (`dataset.loaded`)
+- Renders specs inside the card
+
+### 6. CSS Animations
+`@keyframes fadeUp`, `shimmer`, `expandIn`, and `spin` provide a polished UX without any libraries.
+
+### 7. Error Handling
+All `fetch()` calls are wrapped in `try/catch` blocks. `onerror` on `<img>` falls back to a placeholder.
+
+---
+
+## 📡 API Endpoints Used
+
+| Purpose | Endpoint |
+|---|---|
+| Search phones | `GET /api/phones?search={query}` |
+| Phone detail | `GET /api/phone/{phone_id}` |
+
+Base URL: `https://openapi.programming-hero.com/api`
+
+---
+
+
+
+## 📝 How to Use
+
+1. **Search**: Type a brand (e.g. `samsung`, `iphone`, `pixel`) and press Search or Enter
+2. **View Details**: Click any phone card to see full specs (chipset, storage, display, etc.)
+3. **Show All**: Click "Show All Phones" to browse phones across major brands
+4. **Clear**: Hit the ✕ Clear button to reset the view
+
+---
+
+Built with ❤️ using plain HTML, CSS, and JavaScript.
